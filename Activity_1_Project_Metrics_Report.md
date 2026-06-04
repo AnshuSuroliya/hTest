@@ -91,7 +91,18 @@ To measure quality, I use **rejection rate** = (rejected tasks / total reviewed 
 
 ### 2.6 Data Quality Notes
 
-- **5 duplicate rows** were removed before analysis.
+- **5 exact duplicate rows** were removed before analysis (9,193 → 9,188 rows). These are rows that are identical across all 8 columns and appear to be system-level logging glitches rather than genuine resubmissions:
+
+| # | Task ID | Candidate ID | Activity | Time Worked | Created At | Extra Copies |
+|---|---------|-------------|----------|-------------|------------|-------------|
+| 1 | `cc329b63` | `1eec6ece` | task_submitted | 1,329s (22 min) | 2025-10-02 14:26:37 | 2 |
+| 2 | `e6b427f9` | `bc4c08f9` | task_submitted | 1,248s (20 min) | 2025-10-15 22:12:08 | 2 |
+| 3 | `d7da6f1a` | `a06ab727` | task_submitted | 1,221s (20 min) | 2025-10-19 20:41:15 | 1 |
+
+  **Why these are duplicates, not resubmissions:** All columns — including `task_id`, `profile_id`, `time_worked_in_seconds`, and `created_at` — are identical. A genuine resubmission would have a different `created_at` timestamp and typically a different `time_worked_in_seconds` value. The identical timestamps confirm these are duplicate log entries.
+
+  **Candidates affected:** `1eec6ece` (top contributor, 272 tasks) and `a06ab727` (204 tasks) are both high-volume workers, so the duplicates have negligible impact on their AHT. `bc4c08f9` has only 5 tasks, so removing duplicates matters more for their individual numbers but has no effect on project-level metrics.
+
 - **15 records** have `time_worked_in_seconds = 0` — 13 are post-rejection resubmissions, suggesting the platform may auto-resubmit tasks or candidates resubmit without making changes. These are included in counts but have negligible impact on AHT.
 - Activity types breakdown (post-dedup): 5,705 submissions (62.1%), 3,225 approvals (35.1%), 258 rejections (2.8%).
 

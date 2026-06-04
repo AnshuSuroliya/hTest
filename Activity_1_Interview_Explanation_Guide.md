@@ -85,7 +85,7 @@ I used **all unique tasks submitted** by the candidate as the denominator (not j
 
 ### Step-by-Step What I Did
 
-1. **Cleaned the data:** Removed 5 exact duplicate rows (9,193 → 9,188 rows)
+1. **Cleaned the data:** Removed 5 exact duplicate rows (9,193 → 9,188 rows). These were 3 distinct submission records that got logged multiple times (likely a platform bug). Specifically: task `cc329b63` by candidate `1eec6ece` (2 extra copies), task `e6b427f9` by `bc4c08f9` (2 extra copies), and task `d7da6f1a` by `a06ab727` (1 extra copy). I confirmed they are duplicates (not resubmissions) because all 8 columns — including the timestamp — are identical.
 2. **Filtered to submissions only:** Kept only rows where `activity_type = 'task_submitted'` (5,710 rows)
 3. **Grouped by (candidate, task):** For each unique combination of `profile_id` and `task_id`, I summed `time_worked_in_seconds` and counted how many submissions there were
 4. **Aggregated per candidate:** For each `profile_id`, I counted unique tasks and summed total time
