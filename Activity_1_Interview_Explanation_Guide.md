@@ -11,6 +11,8 @@ This document is your personal cheat-sheet for explaining each answer during the
 - **What to say if the interviewer pushes back** (counter-arguments ready)
 - **Sample talking points** (short phrases you can say out loud)
 
+**Supporting Materials:** The report (`Activity_1_Project_Metrics_Report.md`) is accompanied by a spreadsheet (`Activity_1_Candidate_Breakdown.xlsx`) with 5 tabs: **Writers** (88 pure writers), **Reviewers** (30 reviewers), **Dual Role** (28 dual-role candidates), **Benchmark & Flags** (18 flagged candidates with color-coded severity), and **Raw Data** (9,188 deduplicated rows). Reference the spreadsheet when the interviewer asks for specific candidate details.
+
 ---
 
 ## Before You Start: Understanding the Raw Data
@@ -248,8 +250,9 @@ I excluded candidates with fewer than 10 tasks because:
 | Category | Criteria | Count | Severity |
 |----------|----------|-------|----------|
 | **A: Critically Slow** | AHT > 46.5 min (upper fence) | 6 | Investigate timer bugs first, then coach or reassign |
-| **B: High Rejection Rate** | Rejection rate > 15% (5+ reviewed tasks) | 17 | Retrain, mentor pairing, or reassign |
+| **B: High Rejection Rate** | Rejection rate > 15% (5+ reviewed tasks) | 12 | Retrain, mentor pairing, or reassign |
 | **C: Dual Problem** | Flagged on BOTH speed and quality | 4 | Highest priority — these waste the most resources |
+| | **Total unique flagged (A + B, no overlap)** | **18** | |
 
 **Step 4: Assign specific, differentiated actions**
 

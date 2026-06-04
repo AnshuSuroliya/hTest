@@ -3,7 +3,10 @@
 **Prepared by:** Anshu Suroliya
 **Date:** June 4, 2026
 **Data Source:** [Onsite] Data dump - Sheet1.csv
+**Accompanying Spreadsheet:** Activity_1_Candidate_Breakdown.xlsx
 **Data Period:** September 17, 2025 – November 27, 2025 (71 days)
+
+> Full per-candidate breakdowns are in the **"Writers," "Reviewers,"** and **"Dual Role"** tabs of the accompanying spreadsheet. The **"Benchmark & Flags"** tab contains all 18 flagged candidates with severity color-coding. The **"Raw Data"** tab contains the deduplicated source data (9,188 rows).
 
 ---
 
@@ -27,9 +30,9 @@ This report analyzes the performance of **118 unique candidates** (116 submitter
 
 - The overall project AHT is **20.57 minutes** per task.
 - The recommended ideal AHT target is **15–20 minutes** per task.
-- **12 candidates** are flagged as significantly slow (AHT > 30 min with 10+ tasks).
-- **10 candidates** have critically low approval rates (< 20%) indicating quality failures.
-- Several edge cases reveal **process-driven issues** (timer bugs, review bottleneck, reviewer inconsistency) that should not be attributed to individual candidate inefficiency.
+- **18 candidates are flagged** for underperformance: **6 for critically slow AHT** (above the 46.5 min upper fence) and **12 for high rejection rates** (>15% with at least 5 reviewed tasks). No overlap exists between the two groups. Each flagged candidate is labeled [Writer] or [Dual] to indicate their role.
+- 3 of the 6 speed-flagged candidates are driven by **timer/tracking bugs** — after adjustment, their AHTs normalize to acceptable levels.
+- Several additional edge cases reveal **process-driven issues** (review bottleneck, reviewer inconsistency, stuck tasks) that should not be attributed to individual candidate inefficiency.
 
 ---
 
@@ -271,10 +274,12 @@ The 16–20 minute target is not arbitrary. Three converging lines of evidence s
 
 ## 5. Question 3: Underperforming Candidates
 
-Candidates are flagged based on two independent criteria:
+**18 candidates are flagged** in total, based on two independent criteria:
 
-1. **Speed:** AHT above the upper fence (>46.5 min / ~2,793 seconds) — indicates consistent slowness
-2. **Quality:** Rejection rate above 15% with at least 5 reviewed tasks — indicates quality issues
+1. **Speed:** AHT above the upper fence (>46.5 min / ~2,793 seconds) — **6 candidates** flagged
+2. **Quality:** Rejection rate above 15% with at least 5 reviewed tasks — **12 candidates** flagged
+
+There is **no overlap** between these two groups (none of the 6 speed-flagged candidates have rejection rates above 15%), giving a total of **18 unique flagged candidates**.
 
 I use **rejection rate** (rejections / reviewed tasks) rather than raw approval rate to avoid penalizing candidates whose work is pending in the review backlog. Each flagged candidate is labeled `[Writer]` or `[Dual]` to indicate their role.
 
